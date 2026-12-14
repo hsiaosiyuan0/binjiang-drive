@@ -1,0 +1,51 @@
+index.html
+  62ebf3860238df9b 1-4520
+.github/README.md
+  62ebf3860238df9b 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8-ntes.10",
+  "base_commit_sha": "da41f791bd7458179e8bf1c47d19bcfaab9696fe",
+  "prompts": {
+    "62ebf3860238df9b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27243-9f77-7e00-905e-e5415a2fcc22",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hsiaosiyuan0",
+      "messages": [],
+      "total_additions": 4870,
+      "total_deletions": 0,
+      "accepted_lines": 4870,
+      "overriden_lines": 0,
+      "per_file_stats": {
+        ".github/README.md": {
+          "additions": 26,
+          "accepted_lines": 26
+        },
+        "index.html": {
+          "additions": 4520,
+          "accepted_lines": 4520
+        },
+        "验收报告.md": {
+          "additions": 169,
+          "accepted_lines": 169
+        },
+        "package.json": {
+          "additions": 21,
+          "accepted_lines": 21
+        },
+        ".gitignore": {
+          "additions": 7,
+          "accepted_lines": 7
+        },
+        "README.md": {
+          "additions": 127,
+          "accepted_lines": 127
+        }
+      }
+    }
+  }
+}
