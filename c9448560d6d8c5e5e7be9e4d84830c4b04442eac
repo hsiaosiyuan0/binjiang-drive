@@ -1,0 +1,153 @@
+docs/pack-d191f019c3a56cb67970.js
+  62ebf3860238df9b 1-8
+docs/pack-42f7179b1063f58afb87.js
+  62ebf3860238df9b 1-8
+docs/game-3cfd7f506c6d2dbe8a4c.html
+  62ebf3860238df9b 1-6941
+docs/pack-e6df31e8b15178c8d984.js
+  62ebf3860238df9b 1-8
+docs/pack-b9ff81697624700e2e07.js
+  62ebf3860238df9b 1-8
+docs/index.html
+  62ebf3860238df9b 1-6,8-13,15-58,62-63
+docs/pack-1591191d98889a91ac02.js
+  62ebf3860238df9b 1-8
+docs/current.json
+  62ebf3860238df9b 1
+docs/pack-b897d6814b0b701f36e6.js
+  62ebf3860238df9b 1-7
+docs/pack-d44b2fcfc4257faf723e.js
+  62ebf3860238df9b 1-8
+docs/pack-fdd76834b81f7d6e8052.js
+  62ebf3860238df9b 1-8
+docs/pack-bad766b24ebcbe95352f.js
+  62ebf3860238df9b 1-8
+docs/pack-234b5c9ec2a32838efe2.js
+  62ebf3860238df9b 1-8
+.github/README.md
+  62ebf3860238df9b 3,5,9,66,68,76,109
+docs/pack-6593bf0df8e6fad8209e.js
+  62ebf3860238df9b 1-8
+docs/pack-80fd740906eb981d2092.js
+  62ebf3860238df9b 1-8
+docs/pack-799b1700f41af43bb08a.js
+  62ebf3860238df9b 1-8
+docs/pack-93f86a019baba34c25c7.js
+  62ebf3860238df9b 1-8
+docs/pack-71e555a81f9a2f208f88.js
+  62ebf3860238df9b 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8-ntes.10",
+  "base_commit_sha": "c9448560d6d8c5e5e7be9e4d84830c4b04442eac",
+  "prompts": {
+    "62ebf3860238df9b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27243-9f77-7e00-905e-e5415a2fcc22",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hsiaosiyuan0",
+      "messages": [],
+      "total_additions": 7127,
+      "total_deletions": 6879,
+      "accepted_lines": 9131,
+      "overriden_lines": 249,
+      "per_file_stats": {
+        "docs/pack-799b1700f41af43bb08a.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/current.json": {
+          "additions": 1,
+          "accepted_lines": 1
+        },
+        "docs/pack-234b5c9ec2a32838efe2.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "package.json": {
+          "accepted_lines": 21
+        },
+        "README.md": {
+          "accepted_lines": 231,
+          "overriden_lines": 5
+        },
+        "验收报告.md": {
+          "accepted_lines": 169
+        },
+        "docs/index.html": {
+          "additions": 58,
+          "deletions": 6873,
+          "accepted_lines": 58
+        },
+        "docs/pack-b9ff81697624700e2e07.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-b897d6814b0b701f36e6.js": {
+          "additions": 7,
+          "accepted_lines": 7
+        },
+        "docs/pack-42f7179b1063f58afb87.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-71e555a81f9a2f208f88.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-fdd76834b81f7d6e8052.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/game-3cfd7f506c6d2dbe8a4c.html": {
+          "additions": 6941,
+          "accepted_lines": 6941
+        },
+        "docs/pack-1591191d98889a91ac02.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-d191f019c3a56cb67970.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-6593bf0df8e6fad8209e.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-e6df31e8b15178c8d984.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "index.html": {
+          "accepted_lines": 1583,
+          "overriden_lines": 244
+        },
+        "docs/pack-bad766b24ebcbe95352f.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        ".github/README.md": {
+          "additions": 8,
+          "deletions": 6,
+          "accepted_lines": 8
+        },
+        "docs/pack-d44b2fcfc4257faf723e.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-93f86a019baba34c25c7.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-80fd740906eb981d2092.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        }
+      }
+    }
+  }
+}
