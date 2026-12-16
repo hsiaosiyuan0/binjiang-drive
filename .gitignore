@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+*.dmg
+*.pbf
+*.blend1
+.DS_Store
+qa/offline*/
+
+# The standalone build ships as a release asset. Pages uses docs/.
+/index.html
