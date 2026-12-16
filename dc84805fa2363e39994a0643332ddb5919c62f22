@@ -1,0 +1,149 @@
+docs/pack-2a293d0cd8d21f234356.js
+  62ebf3860238df9b 1-8
+docs/index.html
+  62ebf3860238df9b 1-6878
+docs/pack-1d2e5cd83d7edf7c585a.js
+  62ebf3860238df9b 1-8
+docs/pack-22c8aaefe0b419ebbbb0.js
+  62ebf3860238df9b 1-8
+docs/pack-b2e7e25410b6b6e8377f.js
+  62ebf3860238df9b 1-8
+docs/pack-3d6d7b69cc73d202d624.js
+  62ebf3860238df9b 1-8
+docs/pack-78dc0a69ea646d898a57.js
+  62ebf3860238df9b 1-8
+docs/pack-73ddd0868bfd782e0ff3.js
+  62ebf3860238df9b 1-8
+docs/pack-5298f34b36ebe526dac1.js
+  62ebf3860238df9b 1-8
+docs/pack-918265fcb3ff0538a3e1.js
+  62ebf3860238df9b 1-6
+docs/pack-8c83cb79de21b29d531a.js
+  62ebf3860238df9b 1-8
+docs/pack-b45ad15505ffe2df03ef.js
+  62ebf3860238df9b 1-8
+docs/pack-0fb39e02ca8dabf17f6b.js
+  62ebf3860238df9b 1-8
+docs/pack-22d8ad0e078d57affb2b.js
+  62ebf3860238df9b 1-8
+docs/pack-bd6f7c4817e656c482d7.js
+  62ebf3860238df9b 1-8
+docs/pack-96cd65202b6c02cba576.js
+  62ebf3860238df9b 1-8
+docs/pack-4fcea50985666e7072be.js
+  62ebf3860238df9b 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8-ntes.10",
+  "base_commit_sha": "dc84805fa2363e39994a0643332ddb5919c62f22",
+  "prompts": {
+    "62ebf3860238df9b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27243-9f77-7e00-905e-e5415a2fcc22",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hsiaosiyuan0",
+      "messages": [],
+      "total_additions": 15985,
+      "total_deletions": 7477,
+      "accepted_lines": 9490,
+      "overriden_lines": 0,
+      "per_file_stats": {
+        "README.md": {
+          "additions": 65,
+          "deletions": 6,
+          "accepted_lines": 236
+        },
+        "docs/pack-918265fcb3ff0538a3e1.js": {
+          "additions": 6,
+          "accepted_lines": 6
+        },
+        "docs/pack-8c83cb79de21b29d531a.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-b45ad15505ffe2df03ef.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-1d2e5cd83d7edf7c585a.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-22c8aaefe0b419ebbbb0.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-78dc0a69ea646d898a57.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "验收报告.md": {
+          "accepted_lines": 169
+        },
+        "docs/index.html": {
+          "additions": 6878,
+          "accepted_lines": 6878
+        },
+        "docs/pack-bd6f7c4817e656c482d7.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-4fcea50985666e7072be.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-b2e7e25410b6b6e8377f.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "package.json": {
+          "accepted_lines": 21
+        },
+        "docs/pack-73ddd0868bfd782e0ff3.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-0fb39e02ca8dabf17f6b.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-2a293d0cd8d21f234356.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-5298f34b36ebe526dac1.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "index.html": {
+          "additions": 8851,
+          "deletions": 7436,
+          "accepted_lines": 2019
+        },
+        ".github/README.md": {
+          "additions": 65,
+          "deletions": 35,
+          "accepted_lines": 34
+        },
+        "docs/pack-96cd65202b6c02cba576.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        "docs/pack-22d8ad0e078d57affb2b.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        },
+        ".gitignore": {
+          "accepted_lines": 7
+        },
+        "docs/pack-3d6d7b69cc73d202d624.js": {
+          "additions": 8,
+          "accepted_lines": 8
+        }
+      }
+    }
+  }
+}
