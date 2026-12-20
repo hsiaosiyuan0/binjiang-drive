@@ -1,0 +1,250 @@
+docs/index.html
+  62ebf3860238df9b 42-52
+docs/game-7f9c4507d882db93272e.html
+  62ebf3860238df9b 1-691
+docs/worker-d8dda82fc5c3a54cca4fd931.js
+  62ebf3860238df9b 1-23
+docs/current.json
+  62ebf3860238df9b 1
+.github/README.md
+  62ebf3860238df9b 5,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8-ntes.10",
+  "base_commit_sha": "4d744848544ed1c5fdaacc67130a2d9729ec281d",
+  "prompts": {
+    "62ebf3860238df9b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27243-9f77-7e00-905e-e5415a2fcc22",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hsiaosiyuan0",
+      "messages": [],
+      "total_additions": 293923,
+      "total_deletions": 10,
+      "accepted_lines": 296184,
+      "overriden_lines": 0,
+      "per_file_stats": {
+        "docs/asset-1c05d4e16d93579844d0a6ed.bin": {
+          "additions": 453,
+          "accepted_lines": 453
+        },
+        "docs/asset-135ee6914ebf210c50dce04c.bin": {
+          "additions": 533,
+          "accepted_lines": 533
+        },
+        "docs/asset-0879e9b2bae33581536b9314.bin": {
+          "additions": 13037,
+          "accepted_lines": 13037
+        },
+        "验收报告.md": {
+          "accepted_lines": 169
+        },
+        "docs/asset-3f4f5a1be1b183f0c8ddc50d.bin": {
+          "additions": 455,
+          "accepted_lines": 455
+        },
+        "docs/asset-6208024a9461d525328e2334.bin": {
+          "additions": 598,
+          "accepted_lines": 598
+        },
+        "docs/asset-ca31f2754f8d833b0e27ef78.bin": {
+          "additions": 1300,
+          "accepted_lines": 1300
+        },
+        "README.md": {
+          "additions": 3,
+          "deletions": 1,
+          "accepted_lines": 247
+        },
+        "docs/asset-c1571f806864fb117fd01791.bin": {
+          "additions": 5440,
+          "accepted_lines": 5440
+        },
+        "docs/asset-15c9bdca4d52513cfcaae828.bin": {
+          "additions": 8319,
+          "accepted_lines": 8319
+        },
+        "docs/asset-1ca871bcad182d2f04edc110.bin": {
+          "additions": 14718,
+          "accepted_lines": 14718
+        },
+        "docs/asset-0d03e94b8593f86a61854d07.bin": {
+          "additions": 2039,
+          "accepted_lines": 2039
+        },
+        "index.html": {
+          "accepted_lines": 1827
+        },
+        "docs/current.json": {
+          "additions": 1,
+          "deletions": 1,
+          "accepted_lines": 1
+        },
+        "docs/asset-80e499772b8e5e7aa19378f7.bin": {
+          "additions": 16810,
+          "accepted_lines": 16810
+        },
+        "docs/asset-37d4026305a864bb49fd5109.bin": {
+          "additions": 36106,
+          "accepted_lines": 36106
+        },
+        "docs/asset-300984e64ce48b6da7a9eef4.bin": {
+          "additions": 4706,
+          "accepted_lines": 4706
+        },
+        "docs/game-7f9c4507d882db93272e.html": {
+          "additions": 691,
+          "accepted_lines": 691
+        },
+        "docs/asset-7210c8964ba83ff22e82624d.bin": {
+          "additions": 4872,
+          "accepted_lines": 4872
+        },
+        "docs/asset-a68eaf64fbf536a08f77054f.bin": {
+          "additions": 17632,
+          "accepted_lines": 17632
+        },
+        "docs/asset-eb569dfe341714481cd05794.bin": {
+          "additions": 1466,
+          "accepted_lines": 1466
+        },
+        "docs/asset-7d2b4d18f4915c369dccb3bb.bin": {
+          "additions": 3497,
+          "accepted_lines": 3497
+        },
+        "docs/asset-f520d5f399219d675733c4fc.bin": {
+          "additions": 21023,
+          "accepted_lines": 21023
+        },
+        "docs/asset-997c784b057d29ba8346bbfb.bin": {
+          "additions": 8268,
+          "accepted_lines": 8268
+        },
+        "docs/asset-56dd7f107484fbe63a80b9b4.bin": {
+          "additions": 457,
+          "accepted_lines": 457
+        },
+        "docs/asset-b9f058b71d2b1b3f797271fb.bin": {
+          "additions": 5704,
+          "accepted_lines": 5704
+        },
+        "docs/asset-fdc2e457a555f7c32ec851f3.bin": {
+          "additions": 943,
+          "accepted_lines": 943
+        },
+        "docs/asset-cbe8d586bc02e93bdff78589.bin": {
+          "additions": 4716,
+          "accepted_lines": 4716
+        },
+        "docs/asset-2861c220afce63787fb106d0.bin": {
+          "additions": 1747,
+          "accepted_lines": 1747
+        },
+        "docs/asset-8498fe7709efb4462cb3bc48.bin": {
+          "additions": 151,
+          "accepted_lines": 151
+        },
+        "docs/asset-10fa9cc70e59dc516a09f529.bin": {
+          "additions": 226,
+          "accepted_lines": 226
+        },
+        "docs/asset-e543745f5740c0e2d8976bc9.bin": {
+          "additions": 3245,
+          "accepted_lines": 3245
+        },
+        "docs/asset-20b13d6b608bd6bbc7c850cd.bin": {
+          "additions": 104,
+          "accepted_lines": 104
+        },
+        "docs/asset-0a5ce92315a38799ac52ffa9.bin": {
+          "additions": 31192,
+          "accepted_lines": 31192
+        },
+        "docs/asset-74c6a990c21633753772df98.bin": {
+          "additions": 423,
+          "accepted_lines": 423
+        },
+        "docs/asset-adad3750ae2e3ff88c6a5c28.bin": {
+          "additions": 4308,
+          "accepted_lines": 4308
+        },
+        "package.json": {
+          "accepted_lines": 21
+        },
+        "docs/asset-f8cfd6a6d9f3898df62d4914.bin": {
+          "additions": 3079,
+          "accepted_lines": 3079
+        },
+        "docs/asset-f7410417a2a31a1011f320d1.bin": {
+          "additions": 1462,
+          "accepted_lines": 1462
+        },
+        "docs/asset-f7f8fa4dffbd970f6c883039.bin": {
+          "additions": 8621,
+          "accepted_lines": 8621
+        },
+        "docs/asset-520ec5430b2cb7b96ce9f941.bin": {
+          "additions": 8846,
+          "accepted_lines": 8846
+        },
+        "docs/asset-3daeaffb6b0e28a71a923162.bin": {
+          "additions": 3078,
+          "accepted_lines": 3078
+        },
+        "docs/asset-753de09b724d72d393774557.bin": {
+          "additions": 20,
+          "accepted_lines": 20
+        },
+        ".github/README.md": {
+          "additions": 2,
+          "deletions": 2,
+          "accepted_lines": 2
+        },
+        "docs/asset-07d6a016be7ba0e6a6414951.bin": {
+          "additions": 413,
+          "accepted_lines": 413
+        },
+        "docs/asset-8ef907ee3c177692758c94a5.bin": {
+          "additions": 11107,
+          "accepted_lines": 11107
+        },
+        "docs/asset-c6fcffe8237ebf895165e7ac.bin": {
+          "additions": 17512,
+          "accepted_lines": 17512
+        },
+        "docs/asset-8a5ad24ee2e8b380f0b15b04.bin": {
+          "additions": 964,
+          "accepted_lines": 964
+        },
+        "docs/asset-a8fdefb192ed90579900f00c.bin": {
+          "additions": 1429,
+          "accepted_lines": 1429
+        },
+        "docs/asset-46c34462cd90a34feda8d219.bin": {
+          "additions": 1060,
+          "accepted_lines": 1060
+        },
+        "docs/asset-8accedb8ba830439d35beb8b.bin": {
+          "additions": 7172,
+          "accepted_lines": 7172
+        },
+        "docs/worker-d8dda82fc5c3a54cca4fd931.js": {
+          "additions": 23,
+          "accepted_lines": 23
+        },
+        "docs/asset-e5b07f4f5ec9cca3850b9e28.bin": {
+          "additions": 13941,
+          "accepted_lines": 13941
+        },
+        "docs/index.html": {
+          "additions": 11,
+          "deletions": 6,
+          "accepted_lines": 11
+        }
+      }
+    }
+  }
+}
