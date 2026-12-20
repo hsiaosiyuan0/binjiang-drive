@@ -39,12 +39,17 @@ button{color:#18232d;background:#ffc230;font:inherit;border:0;border-radius:5px;
   const {sha256}=await pointer.json()
   if(!/^[0-9a-f]{64}$/.test(sha256))throw Error('清单无效')
   status.textContent='正在载入游戏…'
-  const result=await fetch('game-'+sha256.slice(0,20)+'.html',{redirect:'error'})
-  if(!result.ok)throw Error('HTTP '+result.status)
-  const body=await result.arrayBuffer()
-  const digest=await crypto.subtle.digest('SHA-256',body)
-  const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')
-  if(actual!==sha256)throw Error('文件校验失败')
+  const path='game-'+sha256.slice(0,20)+'.html'
+  let body
+  for(const cache of ['force-cache','reload']){
+   const result=await fetch(path,{cache,redirect:'error'})
+   if(!result.ok)throw Error('HTTP '+result.status)
+   body=await result.arrayBuffer()
+   const digest=await crypto.subtle.digest('SHA-256',body)
+   const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')
+   if(actual===sha256)break
+   if(cache==='reload')throw Error('文件校验失败')
+  }
   clearTimeout(timer)
   // The WebGL game stays in the top-level document, at the shared URL.
   // Preserve normal parser ordering and DOMContentLoaded for its boot code.
