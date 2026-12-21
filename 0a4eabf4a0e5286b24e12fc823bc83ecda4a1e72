@@ -1,0 +1,90 @@
+docs/current.json
+  62ebf3860238df9b 1
+docs/game-3cfd7f506c6d2dbe8a4c.html
+  62ebf3860238df9b 1-7
+docs/game-1bd40c90921ca21f2ec2.html
+  62ebf3860238df9b 1-7
+docs/game-60172d35bebe3243307d.html
+  62ebf3860238df9b 1-691
+docs/game-7f9c4507d882db93272e.html
+  62ebf3860238df9b 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8-ntes.10",
+  "base_commit_sha": "0a4eabf4a0e5286b24e12fc823bc83ecda4a1e72",
+  "prompts": {
+    "62ebf3860238df9b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27243-9f77-7e00-905e-e5415a2fcc22",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hsiaosiyuan0",
+      "messages": [],
+      "total_additions": 3814,
+      "total_deletions": 14681,
+      "accepted_lines": 11297,
+      "overriden_lines": 0,
+      "per_file_stats": {
+        "docs/current.json": {
+          "additions": 1,
+          "deletions": 1,
+          "accepted_lines": 1
+        },
+        "README.md": {
+          "additions": 6,
+          "deletions": 6,
+          "accepted_lines": 246
+        },
+        "index.html": {
+          "additions": 22,
+          "deletions": 22,
+          "accepted_lines": 7075
+        },
+        "docs/game-60172d35bebe3243307d.html": {
+          "additions": 691,
+          "accepted_lines": 691
+        },
+        "docs/asset-f8cfd6a6d9f3898df62d4914.bin": {
+          "deletions": 3079
+        },
+        "docs/asset-272a526e370f1f78c1c579cc.bin": {
+          "additions": 42,
+          "accepted_lines": 42
+        },
+        "docs/asset-67fd12258c56fe15e5996dad.bin": {
+          "deletions": 3099
+        },
+        "docs/asset-9a96452c110d47117c896a6b.bin": {
+          "additions": 3031,
+          "accepted_lines": 3031
+        },
+        "验收报告.md": {
+          "accepted_lines": 169
+        },
+        "docs/game-3cfd7f506c6d2dbe8a4c.html": {
+          "additions": 7,
+          "deletions": 6941,
+          "accepted_lines": 7
+        },
+        "docs/asset-8498fe7709efb4462cb3bc48.bin": {
+          "deletions": 151
+        },
+        "package.json": {
+          "accepted_lines": 21
+        },
+        "docs/game-1bd40c90921ca21f2ec2.html": {
+          "additions": 7,
+          "deletions": 691,
+          "accepted_lines": 7
+        },
+        "docs/game-7f9c4507d882db93272e.html": {
+          "additions": 7,
+          "deletions": 691,
+          "accepted_lines": 7
+        }
+      }
+    }
+  }
+}
