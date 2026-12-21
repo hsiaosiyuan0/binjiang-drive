@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>滨江狂飙 · 网商路 599 号 — BINJIANG DRIVE</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'self' data: blob:">
+<style>:root{--gold:#ffc230;--ink:#101920;--muted:#b4c4cc;--paper:#fffcf4;--unit:clamp(.78px,min(.077vw,.13vh),1.65px);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#111d25;color:var(--paper);font:500 calc(15 * var(--unit))/1.55 "PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;user-select:none;margin:0}
+canvas{display:block}
+#viewport,#map,#mapbox,#mainmenu,#boot,#overlay,#hud,#lens{position:absolute;inset:0;width:100%;height:100%}
+#lens{pointer-events:none;background:radial-gradient(ellipse at 51% 47%,transparent 45%,#05142619 80%,#020e2038);mix-blend-mode:multiply}
+#mainmenu{background:linear-gradient(90deg,#061320ef 0%,#091723b9 21%,#0c1a2423 44%,transparent 67%),linear-gradient(0deg,#07121de0,transparent 22%),linear-gradient(#0d1a284f,transparent 23%)}
+.mast{position:absolute;width:min(47vw,75vh);left:5.1%;top:17.4%;filter:drop-shadow(0 5px 11px #03101c66)}
+.mast svg{width:100%;overflow:visible}
+#mainnav{position:absolute;left:6.55%;top:47%;display:flex;flex-direction:column;gap:.7vh;transform:skew(-10deg)}
+button,select,input{font:inherit;color:inherit;border:0;cursor:pointer}
+button{padding:.57em 1.1em;background:#ffffff12;transition:background .17s,color .15s;text-align:left}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.41;cursor:default}
+button:hover:not(:disabled),button.primary,button.selected:not(:disabled){background:var(--gold);color:#151e23}
+#mainnav button{background:transparent;display:flex;align-items:center;gap:1em;width:min(26vw,40vh);height:6.55vh;min-height:30px;font-size:clamp(14px,min(1.61vw,2.6vh),35px);font-weight:730;letter-spacing:.18em;color:#fffcf4;padding:0 1.38em;position:relative}
+#mainnav button>*{transform:skew(10deg)}
+#mainnav button svg{height:1.13em;width:1.13em;flex:none;stroke-width:1.8}
+#mainnav .selected{background:var(--gold);color:#151c20;clip-path:polygon(0 0,100% 0,95% 100%,0 100%)}
+#mainnav button.selected:after{content:'››';font:bold italic 1.55em Arial;letter-spacing:-.12em;position:absolute;right:12%;top:50%;transform:translateY(-54%)}
+#mainnav button:not(.selected):not(:disabled){text-shadow:0 1px 8px #051726}
+.topline,.geo,.controls{position:absolute;display:flex;align-items:center;gap:.72em}
+.topline{top:5%;right:4%;font:bold 1em Arial,sans-serif;letter-spacing:.06em;text-shadow:0 2px 7px #07151d}
+.topline svg,.geo svg,#stats svg{width:1.35em;height:1.35em}
+.geo{bottom:5%;right:4%;letter-spacing:.09em}
+.geo b{font-weight:600}
+.geo i,.topline i{width:.63em;height:.63em;display:block;background:var(--gold);transform:skewX(-14deg)}
+.geo span{font:500 .78em monospace;color:#c1cfd5;padding-left:1em;border-left:1px solid #ffffff80}
+.controls{left:5.4%;bottom:4.8%;font-size:.88em;opacity:.9}
+kbd{padding:.08em .48em;display:inline-grid;place-items:center;border:1px solid #fffcf49c;min-width:1.8em;min-height:1.8em;border-radius:4px;font:600 .9em/1.32 Arial,sans-serif}
+kbd:not(:first-child){margin-left:.7em}
+#overlay{background:linear-gradient(90deg,#0a151dfc 0%,#0a151df5 42%,#08131d99 85%,#08131d55);display:flex;align-items:center;backdrop-filter:blur(6px)}
+#panel{position:relative;margin-left:7vw;width:min(700px,85vw);padding-right:16px;max-height:88vh;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;font-size:clamp(13px,1.1vw,19px)}
+h1,h2,p{margin:0}
+h1,h2{font-style:italic;letter-spacing:.06em;font-weight:900;line-height:1.22}
+h1{font-size:2.6em;margin:.16em 0 .52em}h2{font-size:1.62em}
+.eyebrow{color:var(--gold);font:bold italic .88em Arial,sans-serif;letter-spacing:.2em}
+#panel p{color:#d7e1e5;line-height:1.88;margin:.8em 0}
+.row,.action,.rline{display:flex;gap:.68em;align-items:center}
+.row{margin:1.15em 0 .52em;flex-wrap:wrap}
+.action{width:100%;padding:.83em 1em;margin-top:4px;font-weight:600}
+.action small,.row small{margin-left:auto}
+.action b{color:var(--gold);font:italic bold 1em Arial;margin-right:.5em}
+.action:hover b,.action.selected b{color:var(--ink)}
+.rline{justify-content:space-between;border-bottom:1px solid #e7ece91c;min-height:2.66em}
+.rline b{font-weight:500}.rline label{flex:1}
+input[type=range]{width:33%;accent-color:var(--gold)} input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold)}
+select{background:#152431;padding:.32em .8em}
+output{width:4em;text-align:right;font-variant-numeric:tabular-nums}
+.paint{border-radius:50%;width:2em;height:2em;padding:0;border:2px solid #ffffff33}.paint.chosen{outline:2px solid var(--paper);outline-offset:2px}
+#hud{pointer-events:none;text-shadow:0 2px 5px #000c;font-size:clamp(12px,min(1.23vw,1.92vh),23px)}
+#task,#stats,#speed,#street,#navinfo,#prompt,#hint,#beacon,#perf,#toast,#photobar{position:absolute}
+#task{top:4.6%;left:3%;padding:.55em 2.4em .64em 1em;border-left:3px solid var(--gold);background:linear-gradient(95deg,#071621d9,#10212e77 73%,transparent);min-width:19em}
+#task b{font-size:1.22em;letter-spacing:.07em}#task em{color:var(--gold);font:bold italic 1.04em Arial;margin-left:1em}
+#stats{top:4.6%;right:3%;display:flex;align-items:center;gap:.62em;background:#0a1925b8;padding:.54em 1em;border-radius:3px}
+#stats b,#task span{color:var(--gold)}
+#minibox{position:absolute;left:3%;bottom:7%;width:min(27vh,19vw);will-change:transform}
+#mini{box-shadow:0 3px 18px #07152155;width:100%;border-radius:100%;border:2px solid #fffefa9c;background:#102532d4}
+#street{width:140%;left:-20%;text-align:center;top:102%;font-weight:700;letter-spacing:.1em}
+#navinfo{left:0;bottom:104%;max-width:125%;background:#0b1821d9;border-left:3px solid var(--gold);padding:.42em .76em;white-space:nowrap}
+#speed{will-change:transform;right:3.8%;bottom:5%;min-width:13em;text-align:right;font:italic 800 1em Arial,sans-serif}
+#speed strong{font:italic 900 4.75em/.95 Arial;letter-spacing:-.075em}
+#speed i{display:inline-block;color:var(--gold);font-size:1.6em;margin-right:.56em}
+#speed .meter{height:.53em;transform:skew(-18deg);background:#c6daf466;margin:.6em 0;mask:repeating-linear-gradient(90deg,black 0 4%,transparent 4% 5%)}
+.meter div{background:var(--gold);height:100%}
+#speed .meter.electric{position:relative;mask:none;overflow:hidden;background:#a9bcd05c}
+#speed .meter.electric::after{content:"";position:absolute;inset:0 auto 0 25%;width:2px;background:#fff}
+#motorEffort{width:75%;margin-left:25%;transform-origin:left;transform:scaleX(0)}
+#motorEffort.recover{background:#62f4bc}
+#prompt,#hint,#toast,#photobar{left:50%;transform:translateX(-50%);white-space:nowrap}
+#prompt,#toast,#photobar{bottom:11%;background:#081821d9;padding:.64em 1.18em;border-radius:4px}
+#prompt kbd{color:var(--gold);border-color:var(--gold);margin-right:.4em}
+#hint{bottom:4.6%;opacity:.9}
+#beacon{text-align:center;transform:translate(-50%,-100%);color:#fff8dc;font-weight:650;white-space:nowrap}
+#beacon:after{content:'';display:block;margin:.32em auto;width:.8em;height:.8em;border-right:4px solid var(--gold);border-bottom:4px solid var(--gold);transform:rotate(45deg)}
+#toast{top:16%;bottom:auto;font-size:1.1em;border-bottom:2px solid var(--gold);max-width:85vw;white-space:normal;text-align:center;pointer-events:none}
+#perf{right:3%;top:13%;padding:.5em .8em;white-space:pre;text-align:right;background:#07131bc7;font:13px/1.6 monospace;color:#f6ffcc;pointer-events:none}
+#photobar{bottom:4%;width:max-content;max-width:92vw;white-space:normal;line-height:1.7;text-align:center;text-wrap:balance}#photobar b{color:var(--gold)}
+#openPortrait{color:var(--gold);font-weight:700;border-radius:.2em;padding:.18em .58em}
+#openPortrait:hover{color:var(--ink)}
+#viewport.orbit{cursor:grab}#viewport.orbit:active{cursor:grabbing}
+#expressionrow,#expressions{display:flex;align-items:center;justify-content:center;gap:.32em}
+#expressionrow{margin-bottom:.45em;gap:.8em}
+#expressionrow b{font-size:1.25em}
+#nextPortrait{display:inline-flex;align-items:center;justify-content:center;gap:.6em;white-space:nowrap;min-width:10.5em;padding:.25em .65em;border-radius:.2em;font-weight:650}
+#nextPortrait kbd{font-size:.85em;line-height:1.2}
+#nextPortrait span:last-child{color:var(--gold);font-size:.87em}
+#nextPortrait:hover span:last-child{color:var(--ink)}
+@media(max-width:580px){#expressionrow{flex-wrap:wrap;gap:.36em}#nextPortrait{flex-basis:100%}#expressions button{padding-inline:.55em}}
+#expressions button{padding:.25em .84em;border-radius:.2em;white-space:nowrap}
+#expressions button[aria-pressed=true]{color:#0d1b22;background:var(--gold);font-weight:700}
+#expressions small{margin-left:.42em;font-size:.77em;opacity:.79}
+#portraitbar>div+div{font-size:.89em;color:#d5dee2}
+#mapbox{background:#111f2a}
+#map{cursor:crosshair}
+#maptitle,#maplist,.mapbar,.credit{position:absolute}
+#maptitle{left:3%;top:4%;pointer-events:none;text-shadow:0 2px 8px #000}
+#maplist{right:2.5%;top:4%;max-height:77vh;overflow:auto;background:#0a141ee8;padding:1.15em;width:18em}
+#maplist button{display:flex;justify-content:space-between;width:100%;padding:.55em .4em;font-size:.9em;border-bottom:1px solid #ffffff22}
+.mapbar{left:3%;bottom:5%;display:flex;align-items:center;gap:1em;background:#0a141ee3;padding:.7em}
+.credit{font-size:.77em;bottom:.9em;right:2.3%;text-shadow:0 1px 3px #000}
+@media(max-height:540px){#mainnav{top:44%}#mainnav button{min-height:24px}.mapbar span{display:none}}
+#overlay.workshop{background:transparent;backdrop-filter:none}
+.workshop #panel{display:grid;grid-template-columns:clamp(292px,25vw,475px) 1fr;width:100%;height:100%;max-height:none;margin:0;padding:0;overflow:hidden;font-size:clamp(13px,min(1.12vw,1.86vh),20px)}
+.workshop aside{background:linear-gradient(155deg,#172939,#0c1822);padding:4vh 1.7vw 3vh;display:flex;flex-direction:column;min-height:0}
+.workshop h1{margin:.23em 0 .75em}
+#collection{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#55616e transparent;min-height:0}
+#collection button{display:flex;width:100%;align-items:center;gap:1em;padding:.65em .85em;min-height:min(5.1vh,3.3em);border-bottom:1px solid #eff7fc1f}
+#collection button:not(:hover,:focus-visible,.selected){background:transparent}
+#collection button span{font:italic 700 .81em Arial;opacity:.65}
+#collection button b{font-weight:600}
+#collection button small{font-size:.73em;margin-left:auto;opacity:.72;white-space:nowrap}
+.workshop .service,.workshop .bay header,.workshop footer,.workshop .orbitbar,.swatch{display:flex;gap:.9em;align-items:center}
+.workshop .service{padding-top:1.1em;justify-content:space-between}
+.workshop .service b{color:var(--gold);font-variant-numeric:tabular-nums}
+.workshop .bay{color:#172c40;padding:5.4vh 4vw 4.5vh;display:flex;flex-direction:column;min-width:0}
+.workshop .bay header{gap:2.5vw;align-items:flex-start}
+.workshop .bay header>:first-child{flex:1}
+.workshop .bay h2{margin:.13em 0;font-size:clamp(22px,2.5vw,51px);font-style:normal;letter-spacing:.01em}
+.workshop .bay small{color:#50687a;display:block;letter-spacing:.09em;margin-bottom:.4em}
+.workshop .bay .dims{white-space:nowrap}
+#turntable{flex:1;cursor:grab;touch-action:none}
+#turntable:active{cursor:grabbing}
+.workshop .orbitbar{justify-content:center;color:#455969;font-size:.9em;margin:1vh 0 3.5vh}
+.workshop .bay button:not(.primary,.paint):not(:hover){background:#ffffff80}
+.workshop footer{padding-top:2.6vh;border-top:1px solid #223b5124;justify-content:space-between;flex-wrap:wrap}
+.workshop footer button{font-weight:650}
+.workshop footer .primary{padding:.86em 2em;margin-left:.6em}
+.workshop .omit{display:none}
+.swatch{gap:clamp(7px,.95vw,24px)}
+.swatch .paint{width:1.9em;height:1.9em;border:1px solid #0928421a;box-shadow:inset 0 -.23em .31em #0e203421,inset 0 .2em .25em #ffffff57}
+.swatch .chosen,.swatch .paint:hover{outline:2px solid #17344c;outline-offset:3px}
+@media(max-width:940px){
+ .workshop #panel{grid-template-columns:min(34vw,264px) 1fr;font-size:12px}
+ .workshop .dims,.workshop .orbitbar span{display:none}
+ #collection button{gap:.6em}
+ .workshop .bay{padding:4vh 3vw}
+ .workshop footer{justify-content:center}
+}
+@media(max-width:620px) and (orientation:portrait){
+ .workshop #panel{display:flex;flex-direction:column-reverse}
+ .workshop aside{height:34%;padding:1vh 4vw}
+ .workshop aside h1,.workshop aside .eyebrow{display:none}
+ .workshop .bay{height:66%;padding:2vh 5vw}
+ .workshop .service{padding-top:.4em}
+ .workshop .orbitbar{margin:.3vh auto}
+ .workshop footer{padding-top:1.2vh;gap:1.15em}
+}
+
+#prompt{pointer-events:auto;cursor:pointer}
+#prompt:hover{background:#081821}
+#hud.driving #prompt{bottom:auto;top:5%}
+@media(max-width:900px){#hud.driving #prompt{top:18%}}
+/* Navigation and brief action feedback share the driving HUD typography. */
+#assist{pointer-events:auto;position:absolute;right:3.8%;bottom:calc(5% + 9em);display:flex;align-items:center;gap:.67em;background:#0a1926de;padding:.56em .9em;border-radius:4px;font-size:.87em;color:#ffdb74;font-weight:650}
+#assist svg{width:1.5em;height:1.5em;stroke:currentColor;stroke-width:1.8;fill:none}
+#assist.enabled,#pilotGo:not(:disabled){color:#062821;background:#6af3d6;text-shadow:none}
+#assist:hover,#pilotGo:hover:not(:disabled){background:white;color:#0b2230}
+#assist kbd,#pilotGo kbd{color:inherit;border-color:currentColor}
+#maplist .eyebrow:not(:first-child){margin-top:1.15em}
+#maplist .marked{background:#ffc230;color:#0b1821;font-weight:700}
+#pilotGo{white-space:nowrap;font-weight:700}
+#pilotGo:disabled{opacity:.82;color:#c4cfd6;cursor:default}
+#strike,#impact{position:absolute;left:50%;transform:translateX(-50%);font-weight:700}
+#strike{bottom:17%;color:#ffcf55;font-size:1.2em;letter-spacing:.14em;display:flex;align-items:center;gap:.5em;text-shadow:0 1px 6px #000,0 2px 11px #000}
+#strike b{font:italic 900 1.95em Arial;letter-spacing:-.06em}
+#strike.down{color:#fff7e8}
+#strike i{display:block;width:3em;height:.35em;transform:skew(-22deg);background:linear-gradient(90deg,currentColor calc(100% * var(--n) / 3),#07111ab0 0);mask:repeating-linear-gradient(90deg,black 0 27%,transparent 27% 33.33%)}
+#impact{bottom:13%;font-size:.94em;background:#210d0ad9;padding:.4em 1em;border-left:3px solid #ff8156;color:#ffe3d3}
+#impact i{position:absolute;left:50%;top:-8vh;width:16vh;height:16vh;border-top:4px solid #ff774a;border-radius:100%;transform:translate(-50%,-50%) rotate(var(--bearing));mask:linear-gradient(black 0%,transparent 21%)}
+@media(max-width:1240px){.mapbar span{display:none}}
+@media(max-width:850px){.mapbar{width:94%;flex-wrap:wrap;gap:.45em;font-size:.79em}#maplist{max-height:66vh;width:37vw;padding:.7em}#maptitle{max-width:50%;font-size:.77em}}
+
+#strike kbd{font:bold .83em system-ui;letter-spacing:.03em;border:2px solid #193a3e;border-radius:.3em;padding:.07em .48em .13em;color:#143539;background:#ffedcb;box-shadow:0 .17em 0 #cf8b43,0 .24em 0 #193a3e;text-shadow:none;animation:keyPop .24s ease-out}
+#strike.down kbd{background:#ffba4e}
+@keyframes keyPop{0%{transform:scale(.62) rotate(-9deg)}45%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1)}}
+#altimeter{position:absolute;right:3.8%;bottom:6%;padding:.46em 1.2em .55em .85em;text-align:right;font:italic bold .95em Arial,sans-serif;border-radius:.3em;min-width:12em;background:linear-gradient(100deg,#08222e3d,#041420b5);color:#d3e4e8;--accent:#6cfce4}
+#altimeter::after{content:"";position:absolute;top:0;bottom:0;right:0;width:.38em;background:linear-gradient(0deg,var(--accent) var(--level),#deffff47 var(--level));mask:repeating-linear-gradient(black 0 3.5%,transparent 3.5% 5%)}
+#altimeter.warning{--accent:#ffca67}
+#altimeter b{font:italic 900 2.05em/1.08 Arial;color:white;letter-spacing:-.045em}
+#altimeter #airSpeed{font-size:3.6em}
+#flightMode{color:var(--accent);font:700 .97em system-ui;float:left;margin:.56em .88em 0 0}
+@media(max-width:1100px){#altimeter{bottom:15%;font-size:.85em}#hint{font-size:.78em}}
+#reticle,#arsenal{--tone:#76ffe0;position:absolute;pointer-events:none;font-variant-numeric:tabular-nums}
+#reticle.charged,#arsenal.charged{--tone:#ffc34c}
+#reticle{top:50%;left:50%;width:0;height:0;filter:drop-shadow(0 1px 1px #071526) drop-shadow(0 0 2px #071526)}
+#reticle i,#reticle em{position:absolute;background:var(--tone);border-radius:2px}
+#reticle i{width:2px;height:8px;left:-1px;top:0;transform-origin:1px 0;transform:rotate(var(--a,0deg)) translateY(var(--gap,6px))}
+#reticle i:nth-child(2){--a:90deg}#reticle i:nth-child(3){--a:180deg}#reticle i:nth-child(4){--a:270deg}
+#reticle em{width:4px;height:4px;left:-2px;top:-2px}
+#reticle.contact{transform:rotate(45deg) scale(1.28);--tone:#fff7d8}
+#arsenal{right:3.1%;bottom:7.5%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.23em 1.1em;padding:.55em .97em .67em;background:linear-gradient(108deg,#081c26ed,#071823c4);border-left:3px solid var(--tone);border-radius:3px}
+#structure{position:absolute;bottom:calc(100% + .42em);left:-3px;right:0;background:#081c26de;color:#ffe3a0;display:flex;justify-content:space-between;align-items:center;padding:.58em 1em;font-size:.89em;border-left:3px solid;border-radius:3px}
+#structure.severe{color:#ff9470}
+#structure strong{letter-spacing:.04em}
+#arsenal small{font-size:.91em;color:var(--tone);font-weight:650}#arsenal b{font-size:1.13em;letter-spacing:.04em}
+#arsenal i{grid-column:1/-1;height:4px;background:#fff3}
+#arsenal i:before{content:"";display:block;background:var(--tone);height:100%;transform:scaleX(var(--level));transform-origin:left}
+#strike .health{display:block;height:4px;background:linear-gradient(90deg,#77f6c7 var(--life),#101c24bd var(--life));margin-top:4px}
+@media(max-width:950px){#arsenal{bottom:15%}#hint{max-width:94vw;text-align:center;white-space:normal}}
+/* Critical startup view, painted before the embedded resources arrive. */
+#boot{--edge:clamp(25px,6vw,175px);--accent:var(--gold);position:fixed;isolation:isolate;overflow:auto;z-index:20;background:#0b1620;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:2em;padding:clamp(28px,10vh,128px) var(--edge) max(env(safe-area-inset-bottom),8vh);font:500 clamp(15px,1.15vw,24px)/1.4 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+#boot .bootArt,#boot:before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none}
+.bootArt{background:no-repeat 65% 50% / cover}
+#boot:before{z-index:-1;background:linear-gradient(0deg,#030c14fc 0%,#04101ce8 11%,#07142282 25%,transparent 45%),linear-gradient(90deg,#04111ef5,#07172495 30%,transparent 65%),linear-gradient(#06121f63,transparent 35%)}
+.bootMark{width:min(42vw,75vh);margin-left:-.95vw;filter:drop-shadow(0 4px 6px #0007)}
+.bootMark svg{display:block;width:100%;height:auto;overflow:visible}
+.bootArea{margin-top:auto;text-shadow:0 2px 6px #020d1b90}
+.bootRow,.bootState,.bootTime,#bootHelp,#bootRetry{display:flex;align-items:center}
+.bootRow,#bootHelp{justify-content:space-between;gap:1em}
+.bootState{gap:.7em;font-size:clamp(20px,1.75vw,42px)}
+#loading{font:730 1em/1.35 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.04em;margin:0}
+.bootSpin{width:.94em;height:.94em;display:grid;place-items:center;flex:none;border:.115em solid #ffffff36;border-right-color:var(--accent);border-top-color:var(--accent);border-radius:50%;animation:bootTurn .9s linear infinite}
+.bootNum{color:white;font:italic 900 clamp(36px,3.55vw,80px)/1 Arial,sans-serif;display:flex;align-items:baseline;gap:.09em;letter-spacing:-.04em}
+.bootNum span{color:#d0dce5;white-space:nowrap;margin-right:.4em;font:550 clamp(12px,1.1vw,24px)/1.4 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.04em}
+.bootNum small{font-size:.55em;color:var(--accent)}
+#bootMeter{height:clamp(5px,.48vw,10px);background:#c5d6e838;transform:skewX(-25deg);margin:1em 0 .9em;overflow:hidden}
+#bootFill{height:100%;width:0;background:linear-gradient(90deg,#faac1a,var(--accent));position:relative;transition:width .18s ease-out;overflow:hidden}
+#bootFill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 28%,#fff9 50%,transparent 72%);animation:bootSweep 1.7s ease-in-out infinite}
+.bootMeta{color:#d0dce5;font-size:.97em;letter-spacing:.035em;align-items:flex-start}
+.bootTime{white-space:nowrap;gap:.45em}.bootTime svg,#bootRetry svg{width:1.16em;height:1.16em}
+.bootTime time{letter-spacing:.04em;font-family:"SFMono-Regular",Consolas,monospace;color:white}
+#bootHelp{margin-top:1.3em;border-top:1px solid #cfdfed44;padding-top:1.2em}
+#bootNote{margin:0;max-width:53em;font-weight:570}
+#bootDetails{margin-top:.75em;color:#d3e1ee;font-size:.9em}
+#bootDetails summary{cursor:pointer;display:list-item;width:max-content}
+#bootReason{display:block;overflow-wrap:anywhere;max-width:min(62em,65vw);max-height:6.5em;overflow:auto;user-select:text;padding:.5em 0;color:#fff}
+#bootRetry{color:#101921;background:var(--gold);font-weight:750;gap:.55em;flex:none;text-align:center;justify-content:center;min-height:46px;padding:.78em 1.45em;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#bootRetry:is(:focus-visible,:hover){background:#ffe097;outline:none;box-shadow:inset 0 0 0 3px white}
+#boot:is([data-state=slow],[data-state=error]):before{background:linear-gradient(0deg,#040f1afc 0%,#051423ed 30%,#0715217a 65%,#0b192947 100%),linear-gradient(90deg,#031326e8,transparent 78%)}
+#boot[data-state=slow] :is(#bootNote,#loading){color:#ffda82}
+#boot[data-state=error]{--accent:#ff846f}
+#boot[data-state=error] #loading{color:#ff9988}
+#boot[data-state=error] :is(.bootNum,#bootMeter,.bootTime){display:none}
+#boot[data-state=error] .bootSpin{width:1.15em;height:1.15em;border-color:var(--accent);animation:none;color:var(--accent)}
+#boot[data-state=error] .bootSpin:before{content:"!";font:900 .8em/1 Arial}
+#boot[data-state=error] .bootMeta{margin-top:.8em}
+#boot[data-state=ready] #bootFill{transition:none}
+@keyframes bootTurn{to{transform:rotate(1turn)}}
+@keyframes bootSweep{from{transform:translateX(-90%)}to{transform:translateX(90%)}}
+@media(max-aspect-ratio:5/4){
+ #boot{--edge:6.3vw;padding-top:9vh}
+ .bootMark{width:min(78vw,54vh)}
+ #boot .bootArt{height:min(100%,92vw);top:49%;transform:translateY(-50%);background-position:79% center;mask-image:linear-gradient(transparent,#000 17%,#000 84%,transparent)}
+ #boot:before{background:linear-gradient(0deg,#071420 9%,#071420ec 15%,transparent 38%,#05132135 62%,#0b1620 92%)}
+}
+@media(max-aspect-ratio:4/5){
+ #boot:before{background:linear-gradient(#0b1620 20%,#0b162080 32%,transparent 47%,transparent 56%,#081522c9 72%,#091522 80%)}
+ #boot:is([data-state=slow],[data-state=error]):before{background:linear-gradient(#0b1620 20%,#08172560 36%,#07131ecc 54%,#081522 77%)}
+ #bootHelp{align-items:stretch;flex-direction:column;gap:1.1em}
+ #bootReason{max-width:85vw}
+}
+@media(max-width:600px){
+ .bootMeta{font-size:13px;letter-spacing:0;gap:6px;flex-wrap:wrap}
+ .bootTime{gap:.34em}.bootTime svg{display:none}
+ .bootState{font-size:clamp(16px,4.8vw,21px);gap:.45em}
+ .bootNum{font-size:30px}
+ #bootMeter{margin:.8em 0}
+}
+@media(max-width:374px){.bootNum span{display:none}}
+@media(max-height:520px){
+ #boot{padding-block:5vh;gap:1em}.bootMark{width:min(41vw,64vh)}
+ #boot:is([data-state=slow],[data-state=error]) .bootMark{width:min(37vw,48vh)}
+ #bootHelp{margin-top:.85em;padding-top:.85em}
+}
+@media(min-aspect-ratio:2/1){
+ #boot .bootArt{background-size:auto 100%;background-position:right center;mask-image:linear-gradient(to left,#000 150vh,transparent 177vh)}
+}
+@media(prefers-reduced-motion:reduce){
+ .bootSpin,#bootFill:after{animation:none}#bootFill{transition:none}
+}
+</style></head>
+<body>
+<canvas id="viewport"></canvas>
+<div id="lens"></div>
+<section id="boot" data-state="loading" aria-label="游戏启动" data-stream data-size="80636813" data-assets="41">
+ <div class="bootArt" aria-hidden="true"></div>
+ <div class="bootMark"><svg viewBox="0 0 602 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="滨江狂飙 BINJIANG DRIVE 网商路 599 号">
+<defs>
+ <filter id="boot-ink" x="-10%" y="-5%" width="125%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".05 .37" numOctaves="3" result="rough"/><feDisplacementMap in="SourceGraphic" in2="rough" scale="2.5" xChannelSelector="R" yChannelSelector="B"/></filter>
+ <g id="boot-word" transform="translate(40 118) skewX(-16) scale(1.02 1.02)" fill-rule="evenodd" stroke="currentColor" stroke-width="3.3" stroke-linejoin="bevel" fill="currentColor">
+ <text x="0" y="0" font-family="PingFang SC,Microsoft YaHei,Heiti SC,sans-serif" textLength="531" lengthAdjust="spacingAndGlyphs" font-size="128" letter-spacing="1" font-weight="1000">滨江狂飙</text></g>
+ <mask id="boot-scrape"><path fill="white" d="M0 0H600V163H0z"/><path fill="black" d="M0 52l178 -3L0 55zM401 85l199 -5v3zM275 30l212 -4h31zM0 107l75 -3l-75 7zM11 130l190 -4l-197 7zM0 78l41 -2l-41 5z"/></mask>
+</defs>
+<g transform="rotate(-3 285 112)">
+ <path fill="#ffbc28" d="M12 139L533 119 511 134 1 151l33-7zm35 14l481-21 -13 4zM421 12l133 -6 -10 5z"/>
+ <g filter="url(#boot-ink)" mask="url(#boot-scrape)"><use href="#boot-word" x="-2" y="5" color="#172329"/><use href="#boot-word" color="#fffef5"/>
+ <path fill="#fffef5" d="M10 50l123-7 -67 7zM0 115l75-7 -28 6zM351 48l147-9 -94 8zM472 85l111-4 -67 6zM49 89l104-3 -94 5zM222 21l151-6 -115 7z"/></g>
+ <g fill="#ffbd28" transform="translate(19 153) skewX(-16)">
+ <path d="M0 0h11v24H0zm16 0h5v24h-5zm10 0h3v24h-3z"/>
+ <text x="40" y="24" textLength="314" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" font-size="31" font-weight="1000" letter-spacing="2.2">BINJIANG DRIVE</text>
+ <path d="M374 0H532V27H374Z"/>
+ <text x="384" y="21.5" textLength="136" lengthAdjust="spacingAndGlyphs" font-family="PingFang SC,sans-serif" font-size="21" letter-spacing="1" fill="#162029" font-weight="850">网商路 599 号</text>
+ </g>
+</g></svg>
+</div>
+ <div class="bootArea">
+  <div class="bootRow">
+   <div class="bootState" role="status" aria-live="polite" aria-atomic="true">
+    <i class="bootSpin" aria-hidden="true"></i>
+    <h1 id="loading">正在载入游戏文件</h1>
+   </div>
+   <div class="bootNum" aria-hidden="true"><span>总进度</span><strong id="bootPercent">0</strong><small>%</small></div>
+  </div>
+  <div id="bootMeter" role="progressbar" aria-label="整体启动进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bootFill"></div></div>
+  <div class="bootRow bootMeta">
+   <span id="bootInfo">准备读取内嵌资源</span>
+   <span class="bootTime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>已用时 <time id="bootElapsed">00:00</time></span>
+  </div>
+  <div id="bootHelp" hidden>
+   <div><p id="bootNote" role="alert"></p><details id="bootDetails" hidden><summary>查看错误详情</summary><code id="bootReason"></code></details></div>
+   <button type="button" id="bootRetry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4v6h6M4.3 10a8 8 0 1 1 1.4 7"/></svg>重新加载</button>
+  </div>
+ </div>
+ <noscript><style>#boot .bootArea{display:none}</style><p>游戏需要 JavaScript 才能启动，请在浏览器中允许脚本运行后刷新。</p></noscript>
+</section>
+<script id="startup">// Runs before the large script payload, independently of the game bundle.
+;(()=>{
+ const el=id=>document.getElementById(id),root=el('boot'),canvas=el('viewport')
+ const total=+root.dataset.size,files=+root.dataset.assets,local=location.protocol==='file:'
+ const streaming=root.hasAttribute('data-stream')
+ const started=performance.now(),timeout=12000
+ let last=started,value=0,bytes=0,decoded=0,startedEngine=false,closed=false
+ const format=n=>String(n).padStart(2,'0')
+ function tick(){
+  if(closed)return
+  const now=performance.now(),s=Math.floor((now-started)/1000)
+  el('bootElapsed').textContent=format(Math.floor(s/60))+':'+format(s%60)
+  if(now-last>=timeout&&root.dataset.state==='loading'){
+   root.dataset.state='slow'
+   el('bootNote').textContent='加载较慢，超过 12 秒没有新进度。可以继续等待，或重新加载。'
+   el('bootHelp').hidden=false
+  }
+ }
+ // Only advance on work actually completed. Weights denote milestones,
+ // not a time estimate. The readout below the bar is the real resource count.
+ function update(percent,title,info){
+  if(closed)return
+  last=performance.now()
+  if(root.dataset.state==='slow'){
+   root.dataset.state='loading'
+   el('bootHelp').hidden=true
+  }
+  if(title&&title!==el('loading').textContent)el('loading').textContent=title
+  if(info!==undefined)el('bootInfo').textContent=info
+  value=Math.max(value,Math.floor(percent))
+  el('bootPercent').textContent=value
+  el('bootMeter').setAttribute('aria-valuenow',value)
+  el('bootFill').style.width=value+'%'
+ }
+ function stop(){
+  closed=true
+  clearInterval(timer)
+  window.removeEventListener('error',onError)
+  window.removeEventListener('unhandledrejection',onReject)
+  canvas.removeEventListener('webglcontextlost',lost)
+  document.removeEventListener('DOMContentLoaded',check)
+ }
+ function fail(error,kind){
+  if(closed)return
+  stop()
+  const stage=el('loading').textContent
+  let title='游戏启动失败',hint='请重新加载。如果仍然失败，请查看错误详情。'
+  if(kind==='webgl'){
+   title='无法启动 WebGL 2'
+   hint='请开启浏览器的硬件加速并重启浏览器，或用支持 WebGL 2 的新版 Chrome 打开。'
+  }else if(kind==='gpu'){
+   title='画面渲染中断'
+   hint='请关闭占用显卡的其他页面后重新加载。若反复出现，请检查浏览器的硬件加速设置。'
+  }else if(kind==='support'){
+   title='浏览器缺少启动所需功能'
+   hint='请使用新版 Chrome 或 Edge 打开游戏。'
+  }else if(kind==='asset'||!startedEngine){
+   title=kind==='asset'?'游戏资源读取失败':'游戏文件未完整载入'
+   hint=local?'请重新加载。如果仍然失败，请重新下载完整的游戏文件。':'请检查网络连接后重新加载。如果仍然失败，请刷新缓存后再试。'
+  }
+  root.dataset.state='error'
+  el('loading').textContent=title
+  el('bootInfo').textContent='出错阶段　'+stage.replace(/^正在/,'')
+  el('bootNote').textContent=hint
+  const reason=error?.message||String(error||'未提供错误信息')
+  el('bootReason').textContent=reason.slice(0,400)
+  el('bootHelp').hidden=el('bootDetails').hidden=false
+  root.hidden=false
+ }
+ function lost(){fail(Error('WebGL context lost'),'gpu')}
+ function onError(e){if(e.target===window)fail(e.error||e.message)}
+ function onReject(e){fail(e.reason)}
+ function check(){if(!streaming&&!startedEngine)fail(Error('未读取到完整的启动程序'))}
+ const timer=setInterval(tick,500)
+ el('bootRetry').onclick=()=>location.reload()
+ window.addEventListener('error',onError)
+ window.addEventListener('unhandledrejection',onReject)
+ canvas.addEventListener('webglcontextlost',lost)
+ document.addEventListener('DOMContentLoaded',check)
+ // A frame boundary lets the browser paint the new step before synchronous
+ // city construction and shader compilation. Background tabs can lack RAF.
+ function paint(){
+  if(document.hidden)return Promise.resolve()
+  return new Promise(resolve=>{
+   const fallback=setTimeout(resolve,85)
+   requestAnimationFrame(()=>{clearTimeout(fallback);setTimeout(resolve,0)})
+  })
+ }
+ const mb=n=>(n/1e6).toFixed(1)
+ function reading(n){
+  bytes+=n
+  update(40*bytes/total,local?'正在读取游戏文件':'正在载入游戏文件',
+   '已读取 '+mb(bytes)+' / '+mb(total)+' MB 资源')
+ }
+ // Network, cache verification and decoding run concurrently on Pages.
+ // Only charge bytes once and keep scene construction after the load phase.
+ let reused=0,visited=0
+ function progress(){
+  const ready=Math.min(files,decoded)
+  const detail='已载入 '+mb(bytes)+' / '+mb(total)+' MB　'+(reused?'本地复用 '+mb(reused)+' MB　':'')+'已解码 '+ready+' / '+files
+  update(58*bytes/total+16*ready/files,bytes<total?'正在载入游戏资源':'正在准备三维场景',detail)
+ }
+ window.BinjiangBoot={
+  read:reading,
+  transferred(n,hit){
+   if(closed)return
+   bytes+=n
+   if(hit)reused+=n
+   const now=performance.now()
+   if(value<75&&(!visited||now-visited>=60||bytes===total)){visited=now;progress()}
+   else last=now
+  },
+  get failed(){return root.dataset.state==='error'},
+  fail,
+  async begin(){
+   startedEngine=true
+   if(!streaming&&bytes!==total)return fail(Error('资源数据不完整'),'asset')
+   if(['DecompressionStream','createImageBitmap','structuredClone'].some(key=>!(key in window)))
+    return fail(Error('当前浏览器缺少解压、图像解码或数据复制功能'),'support')
+   await this.stage(42,'正在启动图形引擎','初始化 WebGL 2')
+  },
+  decoded(){
+   decoded++
+   if(streaming){if(value<75)progress();return}
+   if(value<74)update(45+28*decoded/files,null,'已就绪 '+decoded+' / '+files+' 项资源')
+  },
+  async stage(percent,title,info){
+   if(closed)return
+   if(streaming&&percent<=75){
+    if(percent===75)update(value,title,info)
+    else progress()
+   }
+   else update(percent,title,info)
+   await paint()
+   if(closed)throw Error('游戏启动已中止')
+  },
+  done(){
+   if(closed)return
+   update(100,'准备就绪','')
+   stop()
+   root.dataset.state='ready'
+   root.hidden=true
+   el('bootArtwork')?.remove()
+  }
+ }
+ if(streaming)progress()
+ else reading(0)
+})()
+</script>
+<style id="bootArtwork"></style>
+<div id="hud" hidden>
+ <div id="task"></div><div id="stats"></div>
+ <div id="minibox"><div id="navinfo"></div><canvas width="500" height="500" id="mini"></canvas><div id="street"></div></div>
+ <div id="speed"></div>
+ <div id="altimeter" hidden>
+  <div><span id="flightMode"></span><b id="elevation"></b> M</div>
+  <div><b id="airSpeed"></b> KM/H</div>
+ </div>
+ <button id="assist" data-act="pilot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 10q9-4 18 0M4 13q6 0 6.5 8M20 13q-6 0-6.5 8"/><circle cx="12" cy="12" r="1"/></svg><span></span><kbd>T</kbd></button>
+ <div id="reticle" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><em></em></div>
+ <div id="arsenal" hidden><div id="structure" hidden><span></span><strong></strong></div><small id="deviceName"></small><b id="supply"></b><i></i></div>
+ <div id="strike" hidden></div><div id="impact" hidden><i></i><span></span></div><div id="prompt"></div><div id="beacon"></div><div id="hint"></div>
+</div>
+<div id="mainmenu" hidden>
+ <div class="mast"><svg viewBox="0 0 602 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="滨江狂飙 BINJIANG DRIVE 网商路 599 号">
+<defs>
+ <filter id="ink" x="-10%" y="-5%" width="125%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".05 .37" numOctaves="3" result="rough"/><feDisplacementMap in="SourceGraphic" in2="rough" scale="2.5" xChannelSelector="R" yChannelSelector="B"/></filter>
+ <g id="word" transform="translate(40 118) skewX(-16) scale(1.02 1.02)" fill-rule="evenodd" stroke="currentColor" stroke-width="3.3" stroke-linejoin="bevel" fill="currentColor">
+ <text x="0" y="0" font-family="PingFang SC,Microsoft YaHei,Heiti SC,sans-serif" textLength="531" lengthAdjust="spacingAndGlyphs" font-size="128" letter-spacing="1" font-weight="1000">滨江狂飙</text></g>
+ <mask id="scrape"><path fill="white" d="M0 0H600V163H0z"/><path fill="black" d="M0 52l178 -3L0 55zM401 85l199 -5v3zM275 30l212 -4h31zM0 107l75 -3l-75 7zM11 130l190 -4l-197 7zM0 78l41 -2l-41 5z"/></mask>
+</defs>
+<g transform="rotate(-3 285 112)">
+ <path fill="#ffbc28" d="M12 139L533 119 511 134 1 151l33-7zm35 14l481-21 -13 4zM421 12l133 -6 -10 5z"/>
+ <g filter="url(#ink)" mask="url(#scrape)"><use href="#word" x="-2" y="5" color="#172329"/><use href="#word" color="#fffef5"/>
+ <path fill="#fffef5" d="M10 50l123-7 -67 7zM0 115l75-7 -28 6zM351 48l147-9 -94 8zM472 85l111-4 -67 6zM49 89l104-3 -94 5zM222 21l151-6 -115 7z"/></g>
+ <g fill="#ffbd28" transform="translate(19 153) skewX(-16)">
+ <path d="M0 0h11v24H0zm16 0h5v24h-5zm10 0h3v24h-3z"/>
+ <text x="40" y="24" textLength="314" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" font-size="31" font-weight="1000" letter-spacing="2.2">BINJIANG DRIVE</text>
+ <path d="M374 0H532V27H374Z"/>
+ <text x="384" y="21.5" textLength="136" lengthAdjust="spacingAndGlyphs" font-family="PingFang SC,sans-serif" font-size="21" letter-spacing="1" fill="#162029" font-weight="850">网商路 599 号</text>
+ </g>
+</g></svg>
+</div><nav id="mainnav"></nav>
+ <div class="topline" id="weatherline"></div>
+ <div class="controls"><kbd>↑</kbd> <kbd>↓</kbd> 选择 <kbd>Enter</kbd> 确认</div>
+ <div class="geo"><i></i><b id="location">网商路 · 网易杭州</b><span id="coords">30°11′N　120°11′E</span></div>
+</div>
+<div id="overlay" hidden><section id="panel"></section></div>
+<div id="mapbox" hidden><canvas id="map"></canvas><div id="maptitle"></div><div id="maplist"></div><div class="mapbar"><button data-act="pilot" id="pilotGo"></button><button data-act="clear">清除导航</button><button data-act="center">回到当前位置</button><span>单击设终点　拖动平移　滚轮缩放</span><button data-act="mapback"><kbd>M</kbd> 返回</button></div>
+<div class="credit">地图数据 © OpenStreetMap 贡献者　·　ODbL 1.0</div></div>
+<div id="photobar" hidden>
+ <div id="landscapebar"><button id="openPortrait">H 步行人像</button>　·　<b>← → 滨江地标</b>　·　鼠标环顾　·　滚轮变焦　·　WASD 平移　·　Q Z 升降　·　F 景深　·　回车拍摄　·　P 返回</div>
+ <div id="portraitbar" hidden>
+  <div id="expressionrow"><button id="nextPortrait" aria-keyshortcuts="V"><kbd>V</kbd> <span id="portraitName">主角</span> <span>换人 ›</span></button><b>←</b><div id="expressions" role="group" aria-label="人物表情"><button>自然</button><button>微笑</button><button>专注</button><button>说话<small>无声</small></button></div><b>→</b></div>
+  <div>拖动旋转　·　滚轮变焦　·　F 景深　·　回车拍摄　·　H 自由取景　·　P 返回</div>
+ </div>
+</div>
+<div id="perf" hidden></div><div id="toast" hidden></div><input id="import" type="file" accept=".json" hidden>
+<script type="application/json" id="resource-list">{"assets":[{"name":"@engine","bytes":914428,"sha256":"9a96452c110d47117c896a6bf175a35076e9a5ca5f81bf108a0bed1925a929f3"},{"name":"@cover","bytes":331144,"sha256":"ca31f2754f8d833b0e27ef7891ea97ba68c639cbb17cda7634d61d74ea68e7e5"},{"name":"road-grain.webp","bytes":1472982,"sha256":"b9f058b71d2b1b3f797271fb3a1ee9532dcb4eb8cd015646a8e37599aa12c9ea","ranges":[[7,4089303,1048576],[7,5137949,915400]]},{"name":"courts.webp","bytes":1193646,"sha256":"cbe8d586bc02e93bdff78589a085b7e69b07f3f0da87d349ef691e2bb7d1f403","ranges":[[2,28,1048576],[2,1048670,542952]]},{"name":"landmarks.glb","bytes":1105383,"sha256":"e543745f5740c0e2d8976bc95375f36b5896d3c23d07e6fe6f57b57f5c8c6f7d","ranges":[[5,1947363,1048576],[5,2996007,1048576],[5,4044651,1048576],[5,5093295,433348]],"old":{"sha256":"df0673664a9c087be6246e3be6ff8da25155a721621b94df6b844a372f791763","bytes":2684305}},{"name":"dermis.webp","bytes":1076279,"sha256":"7210c8964ba83ff22e82624d467daf9642f8678f7575c26e2f039f62b57e4719","ranges":[[3,1398353,1048576],[3,2446995,386464]]},{"name":"leaves0.webp","bytes":860772,"sha256":"7d2b4d18f4915c369dccb3bbf2ea956f84a5a26d052e23a4d67f86e7d301636e","ranges":[[5,5526708,1048576],[6,30,99120]]},{"name":"leaves1.webp","bytes":779165,"sha256":"3daeaffb6b0e28a71a9231621c9c2edf08e32b88ea5eef94256da1d6801cf274","ranges":[[6,99228,1038888]]},{"name":"tar.webp","bytes":431427,"sha256":"2861c220afce63787fb106d01f761b07081e8ba47bfa55f2ab697f62062beaff","ranges":[[8,1142504,575236]]},{"name":"tar-n.webp","bytes":374451,"sha256":"a8fdefb192ed90579900f00c291721e701860decbd6db58235e5f3682e9e17ce","ranges":[[8,643159,499268]]},{"name":"grass.webp","bytes":370917,"sha256":"f7410417a2a31a1011f320d1eb34393b800b9d18137d0426470df95a3edbf99a","ranges":[[5,1441456,494556]]},{"name":"rooms.webp","bytes":369717,"sha256":"eb569dfe341714481cd05794a62e115323db37c6b3da646595a647ab8f75a860","ranges":[[7,6053426,492956]]},{"name":"brick.webp","bytes":268165,"sha256":"46c34462cd90a34feda8d21916246762bbf2fbdbd7e3dac1a9d5fad87df23d84","ranges":[[0,135273,357556]]},{"name":"sky-day.webp","bytes":256422,"sha256":"fdc2e457a555f7c32ec851f3863d7f04df9e010521d6e97acfd6e7021039ddfb","ranges":[[8,43,341896]]},{"name":"wall.webp","bytes":242827,"sha256":"8a5ad24ee2e8b380f0b15b04ab2040bd83352fdbee13237685aaa5420264cec2","ranges":[[15,5860560,323772]]},{"name":"cloud.webp","bytes":145305,"sha256":"6208024a9461d525328e2334e311cac7bdcb5549272be5549e8ab013b05ce770","ranges":[[1,3932611,193740]]},{"name":"sky-wet.webp","bytes":115960,"sha256":"3f4f5a1be1b183f0c8ddc50df1333da3964012a4fc36c79394d15654622440b1","ranges":[[8,488464,154616]]},{"name":"city.json","bytes":114561,"sha256":"1c05d4e16d93579844d0a6ed7d6d8dead2627cf2268d30e639e52f8899e821a6","ranges":[[1,3779847,152748]]},{"name":"sky-dusk.webp","bytes":109865,"sha256":"56dd7f107484fbe63a80b9b4600c77f0e15b04bb893e6113674dd8046cc4d71d","ranges":[[8,341958,146488]]},{"name":"brick-n.webp","bytes":101421,"sha256":"74c6a990c21633753772df9839a6cb5b93406ea843929b7cbf09ae7b04bb9435","ranges":[[0,29,135228]]},{"name":"peopleStreet.glb","bytes":60719,"sha256":"10fa9cc70e59dc516a09f529c45743f7d84ebc16b18c55c980c58d40027d8b7a","ranges":[[6,3633595,80960]]},{"name":"iris.webp","bytes":8451,"sha256":"753de09b724d72d39377455777ed35b9859d800a16bf04f2fcb427307ead1c6b","ranges":[[5,1936027,11268]]},{"name":"faces31.glb","bytes":9715109,"sha256":"37d4026305a864bb49fd51090d756ddf8f718b7eb2a7cf89f1f2ddb063e0bcc8","ranges":[[3,2887057,1048576],[3,3935699,1048576],[3,4984341,1048576],[4,29,1048576],[4,1048671,1048576],[4,2097313,1048576],[4,3145955,1048576],[4,4194597,1048576],[4,5243239,1048576],[4,6291881,1048576],[4,7340523,1048576],[5,29,1048576],[5,1048671,392708]],"old":{"sha256":"3f5ef11e53d24e72a1ab6a67d21fb6ad7c3c15d82adc80eef81a95cef3235579","bytes":9731715}},{"name":"cast32.glb","bytes":8339684,"sha256":"0a5ce92315a38799ac52ffa9fe0ab575114f5ae0c753d9e1ddfd59c8b02882bb","ranges":[[0,683106,1048576],[0,1731747,1048576],[0,2780388,1048576],[0,3829029,1048576],[0,4877670,1048576],[0,5926311,1048576],[0,6974952,1048576],[1,28,1048576],[1,1048669,1048576],[1,2097310,1048576],[1,3145951,633820]]},{"name":"traffic/dihao.glb","bytes":5978488,"sha256":"f520d5f399219d675733c4fc785c1811fc5950886ae89503e7b780ab9db353eb","ranges":[[9,4170722,1048576],[9,5219370,1048576],[9,6268018,1048576],[9,7316666,1048576],[10,35,1048576],[10,1048683,1048576],[10,2097331,1048576],[10,3145979,1048576],[10,4194627,751464]],"old":{"sha256":"d9c9d7a25c6bf9ac4855e247319a77f496cb0c368c38fa1af6cdb6d05a5e3959","bytes":6855054}},{"name":"traffic/ex5.glb","bytes":4928122,"sha256":"80e499772b8e5e7aa19378f746770893691de2e60c28726b64adbe1ffad8fc94","ranges":[[10,4946159,1048576],[10,5994805,1048576],[10,7043451,1048576],[11,33,1048576],[11,1048679,1048576],[11,2097325,1048576],[11,3145971,381604]],"old":{"sha256":"b2d44ae18da4b1ff921cfb428af80c7596727ce315ce3965e541f6de96eb07f5","bytes":5004795}},{"name":"traffic/zeekr.glb","bytes":4804654,"sha256":"a68eaf64fbf536a08f77054fc6e9dd48a20724e97f75d353ee3a7afded0094a7","ranges":[[13,2212520,1048576],[13,3261168,1048576],[13,4309816,1048576],[13,5358464,1048576],[13,6407112,1048576],[14,35,1048576],[14,1048683,636072]],"old":{"sha256":"7b4a818a40580e2f6922345653df14d996a45a5c58ce8ae7a72e2a9bb2f618e5","bytes":5195644}},{"name":"residents32.glb","bytes":4639606,"sha256":"c6fcffe8237ebf895165e7ac1c722f253fab1add100e9f08e68871f89018cd0a","ranges":[[6,3714624,1048576],[6,4763270,1048576],[7,33,1048576],[7,1048679,1048576],[7,2097325,1048576],[7,3145971,943264]]},{"name":"traffic/zeekr007.glb","bytes":4090475,"sha256":"1ca871bcad182d2f04edc110eeaf87d4c41dbf3bb74ddd8c2eb8667bd2f868ad","ranges":[[15,37,1048576],[15,1048688,1048576],[15,2097339,1048576],[15,3145990,1048576],[15,4194641,1048576],[15,5243292,617192]],"old":{"sha256":"86f196cfe50f11fdb561cf25251e4c363143af4243525b6e4dba2bd416ede193","bytes":4395052}},{"name":"traffic/changan.glb","bytes":3800174,"sha256":"e5b07f4f5ec9cca3850b9e286be72a4fb690e2471f93fbd1eda591da5a898b74","ranges":[[8,5827702,1048576],[9,37,1048576],[9,1048687,1048576],[9,2097337,1048576],[9,3145987,1024664]],"old":{"sha256":"42c003ef3e7f9e8025c66f517d43cfde1bd543649697bf85af095fd4ecab718b","bytes":3914224}},{"name":"traffic/zeekr001.glb","bytes":3752469,"sha256":"0879e9b2bae33581536b931408417d51720a44ddce7fb8354d338e118ea93185","ranges":[[14,1684828,1048576],[14,2733479,1048576],[14,3782130,1048576],[14,4830781,1048576],[14,5879432,1048576],[14,6928083,449576]],"old":{"sha256":"30f458f7fb6b2f701b4361199c9b749b30dea221af3c9569bf5a9b6a8cf561b6","bytes":4269342}},{"name":"traffic/bz3.glb","bytes":2963933,"sha256":"8ef907ee3c177692758c94a5a22cf9b9d240cf24887126c39c46ae6e92710fb9","ranges":[[8,1748816,1048576],[8,2797462,1048576],[8,3846108,1048576],[8,4894754,932876]],"old":{"sha256":"d743510155a5bfe2c549f4eddda7c9068ec3f1cb924fb5942a4d2bdf8f22caf0","bytes":3058951}},{"name":"cycles/ebike.glb","bytes":2820084,"sha256":"520ec5430b2cb7b96ce9f94183e8b5b1e03f0bb6a34c49e264559377d05fafb3","ranges":[[2,4126019,1048576],[2,5174666,1048576],[2,6223313,1048576],[3,34,1048576],[3,1048681,349608]],"old":{"sha256":"fd7250d7e83fe884b8301ea1612f027f6e4fca6bf9f16e9e3ee19c454f4fa83f","bytes":3407932}},{"name":"traffic/model3.glb","bytes":2401937,"sha256":"15c9bdca4d52513cfcaae8282ddc62f27d820f550be8f1ddbc1d760df6869b32","ranges":[[12,2158482,1048576],[12,3207131,1048576],[12,4255780,1048576],[12,5304429,347424]],"old":{"sha256":"d52e45b578669126ca305f28b65d2dfe94ed0706706bbcb96caac233b812e4a8","bytes":2619863}},{"name":"traffic/toyota.glb","bytes":2367558,"sha256":"997c784b057d29ba8346bbfb2a417df54bda26f6cfe49af7acd2e937437bd6ca","ranges":[[12,5651924,1048576],[13,36,1048576],[13,1048685,1048576],[13,2097334,115116]],"old":{"sha256":"739e1fe27b739bcbe7ebb0aadfc0715d193c5c4348822f36d23467aa0363742d","bytes":2445631}},{"name":"traffic/highland.glb","bytes":2359850,"sha256":"f7f8fa4dffbd970f6c88303984bf7faeade6b7bc3affeb83eba8270b3a5e402a","ranges":[[11,3527648,1048576],[11,4576299,1048576],[11,5624950,1048576],[11,6673601,36296]],"old":{"sha256":"2bfbb4d137c39a2749a7d057987708106f9e33ffb1d50c3aed0128a7de508c0f","bytes":2386516}},{"name":"people.glb","bytes":1871399,"sha256":"8accedb8ba830439d35beb8b8b2c58597d4088cb946256cdaeb403ce8bb09542","ranges":[[6,1138182,1048576],[6,2186823,1048576],[6,3235464,398048]]},{"name":"traffic/juniper.glb","bytes":1545610,"sha256":"c1571f806864fb117fd01791dcb0686c4bed0a74800d217d5cd6920f2ffcfdfe","ranges":[[12,36,1048576],[12,1048686,1048576],[12,2097336,61076]],"old":{"sha256":"307f8c74d01d09004ab54afebca473ad4b8825bd23c7e007241f9ccd1c8cde14","bytes":1618669}},{"name":"cycles/bike.glb","bytes":1520223,"sha256":"300984e64ce48b6da7a9eef48d99ab3b4faca75ea9155b9eeff7a41df3356209","ranges":[[2,1591690,1048576],[2,2640336,1048576],[2,3688982,436968]],"old":{"sha256":"e71fd347e382fd4aaf6c7788eced277eeb98038c3dc284800db2121e6aff04ca","bytes":1900588}},{"name":"comet.glb","bytes":1181010,"sha256":"adad3750ae2e3ff88c6a5c28c689cbad5d8c5782e87c3a1eec6ca1bf7fcdb8f6","ranges":[[1,4126415,1048576],[1,5175055,526104]]},{"name":"services.glb","bytes":556359,"sha256":"0d03e94b8593f86a61854d07cc8bf1a74a3f6f570d04b457f40e3316361ed22d","ranges":[[7,6546463,741812]]},{"name":"cometCase.glb","bytes":117168,"sha256":"07d6a016be7ba0e6a6414951114dbbaf6f6c03aed2f6b7be8c90d4e0b5dfbdea","ranges":[[1,5701239,156224]]},{"name":"extras.glb","bytes":13003,"sha256":"272a526e370f1f78c1c579cca93f7b03b2676c8d9cd62e3b235baf5b3911833d"},{"name":"camphor.mp3","bytes":142647,"sha256":"135ee6914ebf210c50dce04c7c2ce4c0e938b1cf463de5b439472d97db779462","ranges":[[0,492846,190196]]},{"name":"tine.mp3","bytes":23244,"sha256":"20b13d6b608bd6bbc7c850cd6c6445b70af8af10014b13012089dd12a258f035","ranges":[[8,1717754,30992]]}],"legacy":["pack-5298f34b36ebe526dac1.js","pack-80fd740906eb981d2092.js","pack-d191f019c3a56cb67970.js","pack-71e555a81f9a2f208f88.js","pack-799b1700f41af43bb08a.js","pack-42f7179b1063f58afb87.js","pack-bad766b24ebcbe95352f.js","pack-93f86a019baba34c25c7.js","pack-6593bf0df8e6fad8209e.js","pack-b9ff81697624700e2e07.js","pack-e6df31e8b15178c8d984.js","pack-fdd76834b81f7d6e8052.js","pack-234b5c9ec2a32838efe2.js","pack-d44b2fcfc4257faf723e.js","pack-1591191d98889a91ac02.js","pack-b897d6814b0b701f36e6.js"],"worker":"worker-d8dda82fc5c3a54cca4fd931.js"}</script>
+<script>// Pages only. Fetch verified gzip bytes independently so the browser can
+// decode assets while other requests are still in flight.
+;(async()=>{
+ const boot=window.BinjiangBoot
+ const {assets,legacy,worker:migrationScript}=JSON.parse(document.getElementById('resource-list').textContent)
+ const root=new URL('./',location.href)
+ const namespace='binjiang-drive-assets:'+root.pathname
+ const report={network:0,local:0,migrated:0,retries:0,corrupt:0,cacheWrites:0}
+ const writes=[]
+ const store=await (async()=>{
+  try{return await caches.open(namespace)}catch{return null}
+ })()
+ const previous=store?await store.keys().catch(()=>[]):[]
+ const current=new Set()
+ const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+ const valid=async(bytes,item)=>bytes.byteLength===item.bytes&&await digest(bytes)===item.sha256
+ const migrationKey=namespace+':migrated-v34'
+ // v34 stored fragments of a single asset in several script responses.
+ // Only extract known offsets already in the HTTP cache. Never download
+ // a legacy pack, execute its contents or trust unverified bytes.
+ let migrate=false
+ try{migrate=!localStorage.getItem(migrationKey)&&!!(localStorage.getItem('bd599.save.1')||localStorage.getItem('bd599.options'))}catch{}
+ // Only an old encoding proven byte-identical *after* decompression
+ // at build time can substitute for the primary network representation.
+ const validCached=async(b,item)=>await valid(b,item)||!!item.old&&await valid(b,item.old)
+ const pending=new Map()
+ let reader
+ function stopMigration(){
+  reader?.terminate()
+  reader=null
+  for(const done of pending.values())done()
+  pending.clear()
+ }
+ if(migrate)try{
+  reader=new Worker(migrationScript)
+  reader.onerror=e=>{e.preventDefault();stopMigration()}
+  reader.onmessageerror=stopMigration
+  reader.onmessage=({data:{name,bytes}})=>{
+   pending.get(name)?.(bytes)
+   pending.delete(name)
+  }
+ }catch{stopMigration()}
+ async function oldAsset(item){
+  const bytes=await new Promise(resolve=>{
+   const timer=setTimeout(stopMigration,8000)
+   pending.set(item.name,b=>{clearTimeout(timer);resolve(b)})
+   const ranges=item.ranges.map(([i,pos,len])=>[legacy[i],pos,len])
+   reader.postMessage({name:item.name,ranges})
+  })
+  if(bytes&&await validCached(bytes,item))return bytes
+ }
+ // Track unique progress, never double count a retried stream. A timeout
+ // applies to stalled reads, not the entire transfer on a slow connection.
+ async function download(url,item){
+  let shown=0
+  for(let attempt=0;attempt<3;attempt++){
+   const controller=new AbortController()
+   let timer
+   const arm=()=>{
+    clearTimeout(timer)
+    timer=setTimeout(()=>controller.abort(),30000)
+   }
+   try{
+    arm()
+    const response=await fetch(url,{redirect:'error',signal:controller.signal,
+      cache:attempt?'reload':store?'no-store':'force-cache'})
+    if(!response.ok)throw Error('HTTP '+response.status)
+    const reader=response.body.getReader()
+    const bytes=new Uint8Array(item.bytes)
+    let offset=0
+    for(;;){
+     const {done,value}=await reader.read()
+     if(done)break
+     arm()
+     bytes.set(value,offset)
+     offset+=value.length
+     if(offset>shown){boot.transferred(offset-shown,false);shown=offset}
+    }
+    if(offset!==item.bytes||!await valid(bytes,item))throw Error('文件校验失败')
+    report.network+=item.bytes
+    return bytes
+   }catch(error){
+    controller.abort()
+    if(attempt===2)throw Error(item.name+' · '+error.message)
+    report.retries++
+    await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)))
+   }finally{clearTimeout(timer)}
+  }
+ }
+ async function get(item){
+  const url=new URL('asset-'+item.sha256.slice(0,24)+'.bin',root).href
+  current.add(url)
+  let bytes
+  if(store){
+   const cached=await store.match(url).catch(()=>null)
+   if(cached){
+    const body=await cached.arrayBuffer().catch(()=>null)
+    if(body&&await validCached(body,item)){
+     report.local+=item.bytes
+     boot.transferred(item.bytes,true)
+     return new Uint8Array(body)
+    }
+    report.corrupt++
+    await store.delete(url).catch(()=>{})
+   }
+  }
+  if(reader&&item.ranges)bytes=await oldAsset(item).catch(()=>null)
+  if(bytes){
+   report.migrated+=item.bytes
+   boot.transferred(item.bytes,true)
+  }else bytes=await download(url,item)
+  // Private browsing, an evicted cache or insufficient space must never
+  // prevent the verified in-memory copy from reaching the renderer.
+  if(store)writes.push(store.put(url,new Response(bytes)).then(()=>report.cacheWrites++).catch(()=>{}))
+  return bytes
+ }
+ const reservations=new Map()
+ window.PACK=Object.create(null)
+ for(const item of assets){
+  if(item.name.startsWith('@'))continue
+  window.PACK[item.name]=new Promise((resolve,reject)=>reservations.set(item.name,{resolve,reject}))
+  // A load can fail before the corresponding game module requests it.
+  window.PACK[item.name].catch(()=>{})
+ }
+ async function deliver(item,bytes){
+  if(item.name==='@engine'){
+   const script=document.createElement('script')
+   script.id='engine'
+   script.textContent=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+   document.body.append(script)
+  }else if(item.name==='@cover'){
+   const artwork=document.getElementById('bootArtwork')
+   if(!artwork)return
+   const object=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}))
+   artwork.textContent='.bootArt{background-image:url("'+object+'")}'
+   const watcher=new MutationObserver(()=>{
+    if(!artwork.isConnected){URL.revokeObjectURL(object);watcher.disconnect()}
+   })
+   watcher.observe(artwork.parentNode,{childList:true})
+  }else{
+   reservations.get(item.name).resolve(bytes)
+   reservations.delete(item.name)
+  }
+ }
+ let next=0
+ async function worker(){
+  while(next<assets.length&&!boot.failed){
+   const item=assets[next++]
+   try{await deliver(item,await get(item))}
+   catch(error){
+    boot.fail(error,'asset')
+    for(const r of reservations.values())r.reject(error)
+    return
+   }
+  }
+ }
+ const ready=(async()=>{
+  await Promise.all(Array.from({length:8},worker))
+  stopMigration()
+  await Promise.all(writes)
+  if(boot.failed)return
+  if(store){
+   // Delete only obsolete entries present at startup, in this game's own
+   // namespace. Never clear origin storage or the player's saved progress.
+   for(const request of previous)if(!current.has(request.url))await store.delete(request).catch(()=>{})
+   try{localStorage.setItem(migrationKey,'1')}catch{}
+  }
+ })()
+ if(location.hash==='#qa')window.pageAssets={ready,report}
+ await ready
+})().catch(e=>window.BinjiangBoot.fail(e,'asset'))
+</script></body></html>
