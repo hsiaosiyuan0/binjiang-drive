@@ -1,0 +1,65 @@
+.github/README.md
+  62ebf3860238df9b 7
+docs/game-1bd40c90921ca21f2ec2.html
+  62ebf3860238df9b 1-691
+docs/current.json
+  62ebf3860238df9b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8-ntes.10",
+  "base_commit_sha": "51921d7ada77368c4d8c3721fb8d9e58fc597a74",
+  "prompts": {
+    "62ebf3860238df9b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27243-9f77-7e00-905e-e5415a2fcc22",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hsiaosiyuan0",
+      "messages": [],
+      "total_additions": 4109,
+      "total_deletions": 297,
+      "accepted_lines": 11303,
+      "overriden_lines": 0,
+      "per_file_stats": {
+        "README.md": {
+          "additions": 4,
+          "deletions": 5,
+          "accepted_lines": 246
+        },
+        ".github/README.md": {
+          "additions": 1,
+          "deletions": 1,
+          "accepted_lines": 1
+        },
+        "index.html": {
+          "additions": 312,
+          "deletions": 289,
+          "accepted_lines": 7075
+        },
+        "package.json": {
+          "accepted_lines": 21
+        },
+        "验收报告.md": {
+          "additions": 1,
+          "deletions": 1,
+          "accepted_lines": 169
+        },
+        "docs/asset-67fd12258c56fe15e5996dad.bin": {
+          "additions": 3099,
+          "accepted_lines": 3099
+        },
+        "docs/current.json": {
+          "additions": 1,
+          "deletions": 1,
+          "accepted_lines": 1
+        },
+        "docs/game-1bd40c90921ca21f2ec2.html": {
+          "additions": 691,
+          "accepted_lines": 691
+        }
+      }
+    }
+  }
+}
